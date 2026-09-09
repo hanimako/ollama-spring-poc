@@ -17,16 +17,18 @@ public class Inquiry {
   private String priority;
   private boolean inScope;
   private boolean needsEscalation;
+  private String answer;
 
   public Inquiry() {
   }
 
-  public Inquiry(String inquiryText, String category, String priority, boolean inScope, boolean needsEscalation) {
+  public Inquiry(String inquiryText, String category, String priority, boolean inScope, boolean needsEscalation, String answer) {
       this.inquiryText = inquiryText;
       this.category = category;
       this.priority = priority;
       this.inScope = inScope;
       this.needsEscalation = needsEscalation;
+      this.answer = answer;
   }
 
   public Long getId() {
@@ -51,5 +53,9 @@ public class Inquiry {
 
   public boolean getNeedsEscalation() {
     return needsEscalation;
+  }
+
+  public String getAnswer() {
+    return answer;
   }
 }

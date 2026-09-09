@@ -46,58 +46,30 @@ public class OllamaService {
           /no_think
           """.formatted(inquiry);
 
-    String contentJson = mapper.writeValueAsString(content);
+    String formatJson = """
+    {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["質問", "障害", "要望"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["低", "中", "高"]
+        },
+        "inScope": {
+          "type": "boolean"
+        },
+        "needsEscalation": {
+          "type": "boolean"
+        }
+      },
+      "required": ["category", "priority", "inScope", "needsEscalation"]
+    }
+    """;
 
-    String json = """
-          {
-            "model": "qwen3:4b",
-            "messages": [
-              {
-                "role": "user",
-                "content": %s
-              }
-            ],
-            "stream": false,
-            "format": {
-              "type": "object",
-              "properties": {
-                "category": {
-                  "type": "string",
-                  "enum": ["質問", "障害", "要望"]
-                },
-                "priority": {
-                  "type": "string",
-                  "enum": ["低", "中", "高"]
-                },
-                "inScope": {
-                  "type": "boolean"
-                },
-                "needsEscalation": {
-                  "type": "boolean"
-                }
-              },
-              "required": ["category", "priority", "inScope", "needsEscalation"]
-            }
-          }
-          """.formatted(contentJson);
-
-    HttpRequest request = HttpRequest.newBuilder()
-          .uri(URI.create("http://localhost:11434/api/chat"))
-          .header("Content-Type", "application/json")
-          .POST(HttpRequest.BodyPublishers.ofString(json))
-          .build();
-
-    HttpResponse<String> response =
-          httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-    JsonNode root = mapper.readTree(response.body());
-
-    String responseContent = root
-          .path("message")
-          .path("content")
-          .stringValue();
-
-    JsonNode result = mapper.readTree(responseContent);
+    JsonNode result = mapper.readTree(callOllama(content, formatJson));
 
     String category = result.path("category").stringValue();
     String priority = result.path("priority").stringValue();
@@ -105,5 +77,69 @@ public class OllamaService {
     boolean needsEscalation = result.path("needsEscalation").booleanValue();
 
     return new ClassificationResult(category, priority, inScope, needsEscalation);
+  }
+
+  public String generateAnswer(String inquiry) throws Exception {
+
+    String content = """
+        次のMicrosoft 365に関する問い合わせに、問い合わせ内容へ直接答える形で回答してください。
+        一般的な説明ではなく、質問に必要な情報を簡潔に回答してください。
+
+        問い合わせ：
+        %s
+
+        /no_think
+        """.formatted(inquiry);
+
+    String formatJson = """
+      {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          }
+        },
+        "required": ["answer"]
+      }
+      """;
+
+    JsonNode result = mapper.readTree(callOllama(content, formatJson));
+
+    return result.path("answer").stringValue();
+  }
+
+  private String callOllama(String content, String formatJson) throws Exception {
+
+    String contentJson = mapper.writeValueAsString(content);
+
+    String json = """
+        {
+          "model": "qwen3:4b",
+          "messages": [
+            {
+              "role": "user",
+              "content": %s
+            }
+          ],
+          "stream": false,
+          "format": %s
+        }
+        """.formatted(contentJson, formatJson);
+
+    HttpRequest request = HttpRequest.newBuilder()
+        .uri(URI.create("http://localhost:11434/api/chat"))
+        .header("Content-Type", "application/json")
+        .POST(HttpRequest.BodyPublishers.ofString(json))
+        .build();
+
+    HttpResponse<String> response =
+        httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+    JsonNode root = mapper.readTree(response.body());
+
+    return root
+        .path("message")
+        .path("content")
+        .stringValue();
   }
 }

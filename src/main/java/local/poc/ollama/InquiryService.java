@@ -19,20 +19,27 @@ public class InquiryService {
     this.inquiryRepository = inquiryRepository;
   }
 
-  public ClassificationResult classify(String inquiry) throws Exception {
+  public InquiryResult classify(String inquiry) throws Exception {
 
-    ClassificationResult result = ollamaService.classify(inquiry);
+    ClassificationResult classification = ollamaService.classify(inquiry);
+
+    String answer = "";
+    if (classification.inScope() && !classification.needsEscalation()) {
+      answer = ollamaService.generateAnswer(inquiry);
+    }
 
     Inquiry inquiryEntity = new Inquiry(
         inquiry,
-        result.category(),
-        result.priority(),
-        result.inScope(),
-        result.needsEscalation()
+        classification.category(),
+        classification.priority(),
+        classification.inScope(),
+        classification.needsEscalation(),
+        answer
     );
 
     inquiryRepository.save(inquiryEntity);
 
-    return result;
+    return  new InquiryResult(classification, answer);
+
   }
 }

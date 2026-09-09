@@ -33,12 +33,13 @@ public class HomeController {
     model.addAttribute("inquiry", inquiry);
 
     try {
-      ClassificationResult result = inquiryService.classify(inquiry);
+      InquiryResult result = inquiryService.classify(inquiry);
 
-      model.addAttribute("category", result.category());
-      model.addAttribute("priority", result.priority());
-      model.addAttribute("inScope", result.inScope());
-      model.addAttribute("needsEscalation", result.needsEscalation());
+      model.addAttribute("category", result.classification().category());
+      model.addAttribute("priority", result.classification().priority());
+      model.addAttribute("inScope", result.classification().inScope());
+      model.addAttribute("needsEscalation", result.classification().needsEscalation());
+      model.addAttribute("answer", result.answer());
     } catch(Exception e) {
       model.addAttribute("error", "AIによる分類に失敗しました。Ollamaが起動いてるか確認してください。");
     }
