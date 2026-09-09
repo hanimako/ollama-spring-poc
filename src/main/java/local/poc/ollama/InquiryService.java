@@ -1,5 +1,7 @@
 package local.poc.ollama;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import local.poc.ollama.entity.Inquiry;
@@ -41,5 +43,9 @@ public class InquiryService {
 
     return  new InquiryResult(classification, answer);
 
+  }
+
+  public List<Inquiry> findAll() {
+    return inquiryRepository.findAll();
   }
 }

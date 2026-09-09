@@ -53,5 +53,28 @@
         <strong th:text="${answer}"></strong>
       </p>
     </div>
+    <table>
+      <thead>
+        <tr>
+          <th>問い合わせ</th>
+          <th>カテゴリー</th>
+          <th>優先度</th>
+          <th>対象</th>
+          <th>エスカレーション</th>
+          <th>回答</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr th:each="inquiry : ${inquiries}">
+          <td th:text="${inquiry.inquiryText}"></td>
+          <td th:text="${inquiry.category}"></td>
+          <td th:text="${inquiry.priority}"></td>
+          <td th:text="${inquiry.inScope}"></td>
+          <td th:text="${inquiry.needsEscalation}"></td>
+          <td th:text="${inquiry.answer}"></td>
+        </tr>
+      </tbody>
+    </table>
   </body>
 </html>

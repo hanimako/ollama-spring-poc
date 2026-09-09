@@ -16,7 +16,8 @@ public class HomeController {
   }
 
   @GetMapping("/")
-  public String index() {
+  public String index(Model model) {
+    addInquiryList(model);
     return "index";
   }
 
@@ -44,6 +45,11 @@ public class HomeController {
       model.addAttribute("error", "AIによる分類に失敗しました。Ollamaが起動いてるか確認してください。");
     }
 
+    addInquiryList(model);
     return "index";
+  }
+
+  private void addInquiryList(Model model) {
+    model.addAttribute("inquiries", inquiryService.findAll());
   }
 }
