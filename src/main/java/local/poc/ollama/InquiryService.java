@@ -1,5 +1,6 @@
 package local.poc.ollama;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -23,6 +24,8 @@ public class InquiryService {
 
   public InquiryResult classify(String inquiry) throws Exception {
 
+    LocalDateTime createdAt = LocalDateTime.now();
+
     ClassificationResult classification = ollamaService.classify(inquiry);
 
     String answer = "";
@@ -36,7 +39,8 @@ public class InquiryService {
         classification.priority(),
         classification.inScope(),
         classification.needsEscalation(),
-        answer
+        answer,
+        createdAt
     );
 
     inquiryRepository.save(inquiryEntity);
@@ -46,6 +50,6 @@ public class InquiryService {
   }
 
   public List<Inquiry> findAll() {
-    return inquiryRepository.findAll();
+    return inquiryRepository.findAllOrderByCreatedAtDesc();
   }
 }

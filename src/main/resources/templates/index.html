@@ -2,13 +2,16 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <title>問い合わせ分類</title>
+    <title>Microsoft 365 ヘルプデスク</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" />
   </head>
-  <body th:inline="text">
-    <h1>問い合わせ分類</h1>
+  <body>
+    <header class="page-header">
+      <h1>Microsoft 365 ヘルプデスク</h1>
+      <a class="nav-link" th:href="@{/history}">問い合わせ履歴を見る</a>
+    </header>
 
-    <form method="post" action="/classify">
+    <form th:action="@{/classify}" method="post">
       <label for="inquiry">問い合わせを入力してください</label>
       <br />
 
@@ -21,16 +24,16 @@
       ></textarea>
       <br />
 
-      <button type="submit">分類する</button>
+      <button type="submit">問い合わせる</button>
     </form>
 
-    <p th:if="${error != null}" th:text="${error}"></p>
+    <p class="error" th:if="${error != null}" th:text="${error}"></p>
 
-    <div th:if="${category != null}">
+    <div class="result" th:if="${category != null}">
       <h2>AI判定結果</h2>
       <p>
         問い合わせ：
-        <span th:text="${inquiry}"></span>
+        <span class="preserve-lines" th:text="${inquiry}"></span>
       </p>
       <p>
         カテゴリー：
@@ -42,39 +45,16 @@
       </p>
       <p>
         対象判定：
-        <strong th:text="${inScope}"></strong>
+        <strong th:text="${inScope ? '対象' : '対象外'}"></strong>
       </p>
       <p>
         要エスカレーション：
-        <strong th:text="${needsEscalation}"></strong>
+        <strong th:text="${needsEscalation ? '必要' : '不要'}"></strong>
       </p>
       <p>
         回答：
-        <strong th:text="${answer}"></strong>
+        <strong class="preserve-lines" th:text="${answer}"></strong>
       </p>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>問い合わせ</th>
-          <th>カテゴリー</th>
-          <th>優先度</th>
-          <th>対象</th>
-          <th>エスカレーション</th>
-          <th>回答</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr th:each="inquiry : ${inquiries}">
-          <td th:text="${inquiry.inquiryText}"></td>
-          <td th:text="${inquiry.category}"></td>
-          <td th:text="${inquiry.priority}"></td>
-          <td th:text="${inquiry.inScope}"></td>
-          <td th:text="${inquiry.needsEscalation}"></td>
-          <td th:text="${inquiry.answer}"></td>
-        </tr>
-      </tbody>
-    </table>
   </body>
 </html>
