@@ -18,7 +18,7 @@
       <textarea
         id="inquiry"
         name="inquiry"
-        rows="6"
+        rows="3"
         cols="60"
         th:text="${inquiry}"
       ></textarea>
@@ -31,27 +31,25 @@
 
     <div class="result" th:if="${category != null}">
       <h2>AI判定結果</h2>
-      <p>
-        問い合わせ：
-        <span class="preserve-lines" th:text="${inquiry}"></span>
-      </p>
-      <p>
-        カテゴリー：
-        <strong th:text="${category}"></strong>
-      </p>
-      <p>
-        優先度：
-        <strong th:text="${priority}"></strong>
-      </p>
-      <p>
-        対象判定：
-        <strong th:text="${inScope ? '対象' : '対象外'}"></strong>
-      </p>
-      <p>
-        要エスカレーション：
-        <strong th:text="${needsEscalation ? '必要' : '不要'}"></strong>
-      </p>
-      <p>
+      <div class="result-meta">
+        <p>
+          カテゴリー：
+          <strong th:text="${category}"></strong>
+        </p>
+        <p>
+          優先度：
+          <strong th:text="${priority}"></strong>
+        </p>
+        <p>
+          対象判定：
+          <strong th:text="${inScope ? '対象' : '対象外'}"></strong>
+        </p>
+        <p>
+          要エスカレーション：
+          <strong th:text="${needsEscalation ? '必要' : '不要'}"></strong>
+        </p>
+      </div>
+      <p class="result-answer">
         回答：
         <strong class="preserve-lines" th:text="${answer}"></strong>
       </p>

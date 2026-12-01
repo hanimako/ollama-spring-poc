@@ -91,7 +91,18 @@ button:hover {
 
 .result h2 {
   margin-top: 0;
+  margin-bottom: 12px;
   color: #2563eb;
+}
+
+.result-meta p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.result-answer {
+  margin-top: 16px;
+  margin-bottom: 0;
 }
 
 .preserve-lines {
