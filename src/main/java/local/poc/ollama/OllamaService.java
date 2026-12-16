@@ -16,6 +16,7 @@ public class OllamaService {
   private final HttpClient httpClient = HttpClient.newHttpClient();
   private final ObjectMapper mapper = new ObjectMapper();
 
+  // 両方のプロンプトで、Qwen3の思考モードを抑止する指示を使用する。
   public ClassificationResult classify(String inquiry) throws Exception {
 
     String content = """

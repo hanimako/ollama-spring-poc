@@ -29,6 +29,7 @@ public class InquiryService {
     ClassificationResult classification = ollamaService.classify(inquiry);
 
     String answer = "";
+    // 対象外、またはエスカレーションが必要な問い合わせには自動回答しない。
     if (classification.inScope() && !classification.needsEscalation()) {
       answer = ollamaService.generateAnswer(inquiry);
     }
